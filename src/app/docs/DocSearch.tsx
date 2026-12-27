@@ -92,7 +92,7 @@ export default function DocSearch({ entries }: { entries: SearchEntry[] }) {
             onClick={() => setIsOpen(false)}
           ></div>
           
-          <div className="mx-auto max-w-2xl transform overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black/5 transition-all dark:bg-gray-900 dark:ring-gray-700">
+          <div className="relative mx-auto max-w-2xl overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black/5 transition-all dark:bg-gray-900 dark:ring-gray-700">
             <div className="relative">
               <div className="flex items-center border-b border-gray-200 dark:border-gray-700">
                 <SearchIcon className="mx-3 h-5 w-5 text-gray-400" />
