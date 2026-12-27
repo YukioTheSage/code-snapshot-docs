@@ -1,6 +1,7 @@
 // src/components/home/Hero.tsx
 import Link from 'next/link';
 import Image from 'next/image';
+import { MARKETPLACE_URL } from '@/lib/site';
 
 export default function Hero() {
   return (
@@ -9,15 +10,15 @@ export default function Hero() {
         <div className="flex flex-col items-center gap-8 text-center md:gap-12">
           <div className="flex flex-col gap-4">
             <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl md:text-6xl">
-              <span className="text-indigo-600 dark:text-indigo-400">Code Snapshots</span>
+              <span className="text-indigo-600 dark:text-indigo-400">CodeLapse</span>
               <br />
               <span className="text-3xl sm:text-4xl md:text-5xl">
-                A dead-simple snapshot system for VS Code
+                Snapshots for VS Code and the command line
               </span>
             </h1>
             <p className="mx-auto max-w-2xl text-lg text-gray-600 dark:text-gray-300 sm:text-xl">
-              Take instant point-in-time backups with a single keystroke and navigate between them without any complexity.
-              The perfect companion to Git for your personal development workflow.
+              Save your whole project with a shortcut, see what changed since, and go back when an idea does not work out.
+              Your snapshots stay on your computer, next to Git and out of your history.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -28,7 +29,7 @@ export default function Hero() {
               Get Started
             </Link>
             <Link
-              href="https://marketplace.visualstudio.com/items?itemName=yourname.code-snapshots"
+              href={MARKETPLACE_URL}
               className="rounded-md border border-gray-300 bg-white px-6 py-3 text-base font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
               target="_blank"
               rel="noopener noreferrer"
@@ -40,7 +41,7 @@ export default function Hero() {
           <div className="relative mt-8 w-full max-w-5xl overflow-hidden rounded-xl shadow-2xl">
             <Image
               src="/images/screenshot-main.gif"
-              alt="Code Snapshots in action"
+              alt="Taking and restoring snapshots with CodeLapse in VS Code"
               width={1200}
               height={675}
               className="w-full"

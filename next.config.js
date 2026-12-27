@@ -29,6 +29,30 @@ const nextConfig = {
         source: '/roadmap',
         destination: '/docs/roadmap',
       },
+      {
+        source: '/cli',
+        destination: '/docs/cli',
+      },
+      {
+        source: '/ai-agents',
+        destination: '/docs/ai-agents',
+      },
+      {
+        source: '/semantic-search',
+        destination: '/docs/semantic-search',
+      },
+      {
+        source: '/settings',
+        destination: '/docs/settings',
+      },
+      {
+        source: '/troubleshooting',
+        destination: '/docs/troubleshooting',
+      },
+      {
+        source: '/faqs',
+        destination: '/docs/faqs',
+      },
     ];
   },
 };

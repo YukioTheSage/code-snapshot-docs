@@ -1,177 +1,68 @@
 ---
-title: "Roadmap"
-description: "Planned and potential upcoming features for Code Snapshots."
+title: "Releases and Roadmap"
+description: "What you can install today, what is finished but not published, and what is in development."
 ---
 
-# Code Snapshots Roadmap - Simple Snapshot Management
+# Releases and Roadmap
 
-This document outlines the future plans for the Code Snapshots extension, emphasizing **dead simple snapshot creation and management** that complements Git.
+Last checked on December 27, 2026.
 
-## Core Principles: Keeping it Simple
+## Released
 
-- **Simplicity First**: Easy to use, minimal setup.
-- **Low Mental Overhead**: No complex workflows to learn.
-- **Git-Friendly**: Enhances Git, doesn't replace it.
-- **Immediate Value**: Features provide instant benefit to your coding.
-- **Fast Performance**: Quick operations that don't slow you down.
+This is what you can install today, and what these docs describe.
 
-## Current Status (v0.9.0 Features) - Feature Checklist
+| | Version | Published | Install |
+| --- | --- | --- | --- |
+| VS Code extension | 0.9.6 | September 14, 2026 | [Marketplace](https://marketplace.visualstudio.com/items?itemName=YukioTheSage.vscode-snapshots) |
+| Command line, `codelapse-cli` | 2.0.0 | September 14, 2026 | [npm](https://www.npmjs.com/package/codelapse-cli) |
 
-#### Snapshot Basics:
+New in these versions:
 
-- [x] One-key snapshot creation (`Ctrl+Alt+S`)
-- [x] Snapshot navigation (forward/backward: `Ctrl+Alt+N` / `Ctrl+Alt+B`)
-- [x] Time-based grouping in Explorer views
-- [x] Status bar indicator
+- The command line works without VS Code.
+- `maxSnapshotStoreBytes` limits the size of the snapshot folder.
+- A snapshot that cannot be written is reported, and not lost without a word.
+- `git.autoSnapshotBeforeOperation` is gone, because it never worked.
 
-#### Working with Snapshots:
+The [changelog](https://github.com/YukioTheSage/code-snapshots/blob/main/CHANGELOG.md) has the full list.
 
-- [x] File comparison (Diff View)
-- [x] Single file restoration
-- [x] Selective snapshots
+## Finished, but not published
 
-#### Automation & Efficiency:
+Version **0.10.0** of the extension and **2.1.0** of the command line are finished in the [repository](https://github.com/YukioTheSage/code-snapshots), but not in the Marketplace or on npm. You cannot install them the usual way yet. They add:
 
-- [x] Time-based auto-snapshots
-- [x] Rule-based auto-snapshots
-- [x] UI for rule management
-- [x] Editor Gutter Indicators
-- [x] Differential storage
-- [x] Content caching
-- [x] Async file I/O
+- **Undo Last Restore**, also as a button after a restore
+- **Git hooks** that take a snapshot before `rebase`, `merge` and `push`, with **Install Git Hooks** in VS Code or `codelapse git install-hooks`. A `pull` or `merge` that only moves forward, and Git's `--no-verify`, do not start them
+- Clearer messages when a commit from a snapshot is not possible
 
-#### Context & Organization:
+## In development
 
-- [x] Snapshot context: Tags, Notes, Task References, Favorites
-- [x] Edit snapshot context via Tree View
-- [x] Filtering by Date, Tags, Favorites, Path
-- [x] Filter status bar
-- [x] `.gitignore` / `.snapshotignore` support
+This work is on a branch and in no release. It can still change, and there is no date for it.
 
-#### Git Integration:
+- **One program for both.** The extension and the command line run the same new program, written in Rust. It moves older snapshots in by itself.
+- **A new panel in VS Code** with a box to save a snapshot, the files that are in none yet, and all snapshots by time.
+- **Safer restores.** Going to the previous or next snapshot saves your work first.
+- **Search on your own computer**, without an account or a key. A Gemini key adds search by meaning. Pinecone is no longer used.
+- **Every step of an AI agent saved**, for Claude Code, Codex, GitHub Copilot CLI and Cursor, with a way to take back a single step.
+- **Copies for several agents.** Each agent works in its own copy of the project, and the changes are merged line by line.
+- **Faster Git worktrees** that bring installed packages along.
+- **Removed worktrees and copies can come back** for 30 days, with their ignored files.
+- **1,000 snapshots by default** in place of 50.
 
-- [x] Store Git branch/commit info
-- [x] Create Git commit from snapshot
-- [x] Auto-snapshot before pull/merge/rebase
+Most of this has only been tried on Linux so far, not on Windows or macOS.
 
-#### Getting Started:
+## Ideas for later
 
-- [x] Welcome Tour and Getting Started command
+These are ideas, not promises:
 
-## Roadmap Ahead
+- Snapshots when you change the Git branch, or after many changed lines
+- Import of an exported snapshot
+- An optional backup of snapshots to storage of your own
 
-### Short-Term: v1.0.0 - Production Ready & Polished
+## What we won't build
 
-**Target:** Next stable release
+- A replacement for Git, with its branches and merges
+- Snapshots shared by a team in real time
+- Rewriting of snapshot history
 
-#### Documentation:
+## Tell us what you need
 
-- [ ] Finalize guides (`USER_GUIDE`, `DEVELOPER_GUIDE`, `GIT_COMPANION`)
-- [ ] Add more examples/screenshots
-- [ ] Refine README
-
-#### Stability & Testing:
-
-- [ ] Address known bugs
-- [ ] Increase test coverage
-- [ ] Test on large/different workspaces
-
-#### Performance:
-
-- [ ] Profile creation/restoration
-- [ ] Optimize filtering and diffs
-
-#### UX:
-
-- [ ] Improve notifications/tooltips
-- [ ] Polish Tree View appearance
-
-#### Filter Persistence:
-
-- [ ] Save filters per workspace
-- [ ] Restore filters on reopen
-
-### Medium-Term: v1.x - Enhanced Functionality
-
-**Target:** 3–6 months post-v1.0
-
-#### Comparison:
-
-- [ ] Compare any two snapshots
-- [ ] Compare snapshot vs Git commit
-
-#### Snapshot Search:
-
-- [ ] Search by description, tags, etc.
-- [ ] Search by file content
-
-#### Auto-Snapshot Triggers:
-
-- [ ] Trigger on branch switch
-- [ ] Trigger by line-change thresholds
-
-#### Import/Export:
-
-- [ ] Export snapshot archive
-- [ ] Import snapshot
-
-#### Config Enhancements:
-
-- [ ] Granular ignore settings
-- [ ] Workspace-level overrides
-
-### Long-Term: v2.0+ - Advanced Features
-
-**Target:** 6+ months post-v1.0
-
-#### Timeline View:
-
-- [ ] Visual history view
-
-#### Cloud Sync:
-
-- [ ] Backup to Gist/S3/Dropbox
-- [ ] Sync across machines (personal use)
-
-#### Smart Suggestions:
-
-- [ ] Activity-based snapshot prompts
-
-#### Storage Enhancements:
-
-- [ ] Snapshot compression
-- [ ] Advanced retention policies
-
-## What We Won't Build
-
-To stay simple and Git-friendly:
-
-- Complex branching/merging
-- Team sync or real-time sharing
-- Snapshot history rewriting
-- Advanced Git command replication
-- External database backends
-
-## Open Source & Community Driven
-
-#### Community:
-
-- [ ] Contribution guidelines
-- [ ] Issue/PR templates
-- [ ] Public roadmap
-- [ ] GitHub Discussions
-- [ ] Community feedback loop
-
-#### Quality:
-
-- [ ] Rigorous testing
-- [ ] Comprehensive docs
-- [ ] Transparent dev process
-
-## Give Us Your Feedback!
-
-Let us know what you think:
-
-- **Bugs/Features** → GitHub Issues
-- **General ideas** → GitHub Discussions
-- **Support the project** → Leave a review on VS Code Marketplace
+Open an [issue on GitHub](https://github.com/YukioTheSage/code-snapshots/issues) for bugs and ideas. If CodeLapse helps you, a review in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=YukioTheSage.vscode-snapshots&ssr=false#review-details) helps others find it.

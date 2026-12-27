@@ -1,0 +1,58 @@
+---
+title: "AI Agents"
+description: "Let an AI coding agent save its work in snapshots, so you can always go back."
+---
+
+# AI Agents
+
+An AI agent can change many files in one go, often before you have made a commit. If it takes a snapshot first, you can see what it changed and go back. It needs the [CLI](/docs/cli), and no VS Code.
+
+## Tell your agent
+
+Paste this into the file your agent reads, such as `AGENTS.md` or `CLAUDE.md`:
+
+```text
+Use the codelapse CLI to save snapshots of this project.
+
+- Before you change files, run:
+  codelapse snapshot create "Before: <what you will do>" --tags agent --json
+  Keep snapshot.id from the answer.
+- When you are done, take another one: "After: <what you did>".
+- If something goes wrong, do not repair it by guessing. Tell me, and offer to run:
+  codelapse snapshot restore <id> --backup --json
+- Always use --json and never add --silent. Check that the exit code is 0
+  and that "success" is true.
+- Never delete snapshots, and never run codelapse search or codelapse search-enhanced,
+  because these send code to other companies.
+```
+
+## The steps in a script
+
+```bash
+before=$(codelapse snapshot create "Before the agent" --tags agent --json | jq -r '.snapshot.id // empty')
+[ -n "$before" ] || exit 1
+
+# The agent works here.
+
+after=$(codelapse snapshot create "After the agent" --tags agent --json | jq -r '.snapshot.id')
+codelapse snapshot compare "$before" "$after" --json | jq '.comparison | {addedFiles, modifiedFiles, deletedFiles}'
+```
+
+To go back:
+
+```bash
+codelapse snapshot restore "$before" --backup --json
+```
+
+This brings back what the agent changed or deleted. **New files that the agent made stay**, so delete those yourself, or restore in VS Code, which removes files that are not in the snapshot.
+
+## Good to know
+
+- Ignored files are in no snapshot, so changes to them cannot be taken back.
+- `snapshot delete` does not ask first.
+- CodeLapse keeps 50 snapshots by default. If your agent takes many, raise it with `codelapse config set maxSnapshots 200`.
+- Snapshots stay on your computer. An agent that reads them passes what it reads on to its model, as with any other file.
+
+> **Not released yet:** saving every step of an agent by itself, and copies of a project for several agents, are in development. See [Releases and Roadmap](/docs/roadmap#in-development).
+
+The [guide for AI agents](https://github.com/YukioTheSage/code-snapshots/blob/v0.9.6/cli/AI_GUIDE.md) on GitHub has the full rules for output and exit codes.

@@ -5,12 +5,12 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { MoonIcon, SunIcon, Bars3Icon as MenuIcon, XMarkIcon as XIcon } from '@heroicons/react/24/outline';
+import { REPO_URL } from '@/lib/site';
 
 const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Docs', href: '/docs' },
-  { name: 'Blog', href: '/blog' },
-  { name: 'GitHub', href: 'https://github.com/yourusername/vscode-snapshots' },
+  { name: 'GitHub', href: REPO_URL },
 ];
 
 export default function Header() {
@@ -44,9 +44,9 @@ export default function Header() {
       <nav className="container mx-auto flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8" aria-label="Global">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2">
-            <span className="sr-only">Code Snapshots</span>
-            <div className="h-8 w-8 rounded-md bg-indigo-600 text-center text-xl font-bold text-white">CS</div>
-            <span className="text-xl font-semibold text-gray-900 dark:text-white">Code Snapshots</span>
+            <span className="sr-only">CodeLapse</span>
+            <div className="h-8 w-8 rounded-md bg-indigo-600 text-center text-xl font-bold text-white">CL</div>
+            <span className="text-xl font-semibold text-gray-900 dark:text-white">CodeLapse</span>
           </Link>
         </div>
         
@@ -124,9 +124,9 @@ export default function Header() {
                 className="-m-1.5 flex items-center gap-2 p-1.5"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                <span className="sr-only">Code Snapshots</span>
-                <div className="h-8 w-8 rounded-md bg-indigo-600 text-center text-xl font-bold text-white">CS</div>
-                <span className="text-xl font-semibold text-gray-900 dark:text-white">Code Snapshots</span>
+                <span className="sr-only">CodeLapse</span>
+                <div className="h-8 w-8 rounded-md bg-indigo-600 text-center text-xl font-bold text-white">CL</div>
+                <span className="text-xl font-semibold text-gray-900 dark:text-white">CodeLapse</span>
               </Link>
               <button
                 type="button"

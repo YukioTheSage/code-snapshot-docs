@@ -1,0 +1,75 @@
+---
+title: "Settings"
+description: "Every CodeLapse setting, its default and what it does."
+---
+
+# Settings
+
+In VS Code, search for `vscode-snapshots` in Settings, or use the **Settings** view in the Snapshots sidebar for the most used ones. All names below start with `vscode-snapshots.`
+
+## Snapshots
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `snapshotLocation` | `.snapshots` | Folder for snapshots, relative to the project |
+| `maxSnapshots` | `50` | How many to keep. The oldest go first, favorites too |
+| `maxSnapshotStoreBytes` | `0` | Most bytes the folder may take. `0` means no limit |
+| `showOnlyChangedFiles` | `true` | Show only changed files in the snapshot views |
+
+## Automatic snapshots
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `autoSnapshotInterval` | `0` | Minutes between automatic snapshots. `0` turns them off |
+| `autoSnapshot.rules` | `[]` | Rules with a `pattern` and `intervalMinutes`. See [Automatic snapshots](/docs/user-guide#automatic-snapshots) |
+
+## Git
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `git.addCommitInfo` | `true` | Save the branch and commit with each snapshot |
+| `git.commitFromSnapshotEnabled` | `true` | Show **Create Git Commit from Snapshot** |
+
+`git.autoSnapshotBeforeOperation` was removed in 0.9.6. It never took a snapshot. See [Before a Git operation](/docs/git-companion#before-a-git-operation).
+
+## Messages
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `ux.showWelcomeOnStartup` | `true` | Show the welcome message to new users |
+| `ux.showKeyboardShortcutHints` | `true` | Show tips about shortcuts |
+| `ux.useAnimations` | `true` | Show a direction mark when you go to the previous or next snapshot |
+| `ux.confirmRestoreOperations` | `true` | Show the preview and ask before a restore. The warning about unsaved changes is always shown |
+
+## Semantic search (experimental)
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `semanticSearch.enabled` | `true` | Allow semantic search. It still does nothing until you add API keys |
+| `semanticSearch.autoIndex` | `false` | Index snapshots in the background. This sends code to Gemini and Pinecone |
+| `semanticSearch.chunkSize` | `200` | Most lines in each piece of code |
+| `semanticSearch.chunkOverlap` | `50` | Lines that neighboring pieces share |
+| `semanticSearch.embedding.model` | `gemini-embedding-2` | Gemini model for indexing and search |
+| `semanticSearch.embedding.dimension` | `3072` | Size of each vector. It must match your Pinecone index |
+
+API keys are not settings. They are kept in VS Code's secret storage. See [Semantic Search](/docs/semantic-search).
+
+## Logging
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `loggingEnabled` | `true` | Write a log to the CodeLapse output channel |
+| `verboseLogging` | `false` | Write more detail |
+
+## Settings for the command line
+
+The CLI keeps its settings in `.vscode/codelapse.json` in the project. These keys exist: `snapshotLocation`, `maxSnapshots`, `maxSnapshotStoreBytes`, `autoSnapshot.rules`, `git.addCommitInfo` and `semanticSearch`.
+
+```bash
+codelapse config list
+codelapse config get maxSnapshots
+codelapse config set maxSnapshots 100
+codelapse config reset maxSnapshots
+```
+
+For snapshot location, limits and rules, the extension reads this file too, unless you set the same thing in VS Code. A value from VS Code always wins there. The CLI does not read VS Code's settings, so if you change `snapshotLocation`, change it in both places.

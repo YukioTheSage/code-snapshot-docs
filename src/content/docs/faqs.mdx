@@ -1,0 +1,62 @@
+---
+title: "FAQs"
+description: "Short answers to common questions about CodeLapse."
+---
+
+# FAQs
+
+### Does CodeLapse replace Git?
+
+No. Git is for the history you share, and snapshots are for the steps in between. See [Git Companion](/docs/git-companion).
+
+### Do I need Git, or an account?
+
+Neither. Only the Git commands need Git, and only semantic search needs accounts, with Google Gemini and Pinecone.
+
+### Does my code leave my computer?
+
+Not for snapshots. Only [semantic search](/docs/semantic-search) sends code to other companies, and only after you add API keys and start it.
+
+### Where are my snapshots?
+
+In `.snapshots/` in your project. You can change the folder with `vscode-snapshots.snapshotLocation`.
+
+### Should I commit the snapshot folder?
+
+No. Add `.snapshots/` to `.gitignore`. Snapshots can hold files that you would not share, such as `.env`.
+
+### Are snapshots a backup?
+
+No. They are on the same disk as your project. Push to a remote or use a backup program as well.
+
+### How many snapshots are kept?
+
+50, unless you change `maxSnapshots`. The oldest are deleted first, and favorites are not protected.
+
+### Are unsaved changes in a snapshot?
+
+No. Snapshots hold what is on disk, so save your files first.
+
+### Can I undo a restore?
+
+After **Restore** in VS Code, yes: restore the newest backup in **Auto Snapshots**. In the terminal, only if you used `--backup`. After the previous and next shortcuts, no.
+
+### Are images and other binary files saved?
+
+No. CodeLapse notes that they were there, but does not save their content.
+
+### Can I use the command line without VS Code?
+
+Yes, for most commands. See [What needs VS Code](/docs/cli#what-needs-vs-code).
+
+### Can two people share snapshots?
+
+No. Use Git for that.
+
+### What does it cost?
+
+Nothing. CodeLapse is open source under the [MIT License](https://github.com/YukioTheSage/code-snapshots/blob/main/LICENSE). If you use semantic search, Gemini and Pinecone may charge you.
+
+### Is this the same as "Code Snapshots"?
+
+Yes. Code Snapshots is the old name. The ID in the Marketplace is still `YukioTheSage.vscode-snapshots`, and all settings still start with `vscode-snapshots`.
