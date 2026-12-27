@@ -10,7 +10,7 @@ type FeatureProps = {
 
 function Feature({ title, description, icon, link }: FeatureProps) {
   const content = (
-    <div className="group h-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
+    <div className="group h-full rounded-lg border border-gray-200 bg-white p-6 shadow-xs transition-all hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
       <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white">
         {icon}
       </div>

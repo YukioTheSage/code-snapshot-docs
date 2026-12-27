@@ -74,38 +74,39 @@ export default function DocSearch({ entries }: { entries: SearchEntry[] }) {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-500 shadow-sm hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700"
+        className="flex items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-500 shadow-xs hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700"
       >
         <SearchIcon className="mr-2 h-4 w-4" />
         <span>Search docs...</span>
-        <span className="ml-2 flex items-center text-xs text-gray-400">
-          <kbd className="rounded border border-gray-300 px-1 py-0.5 dark:border-gray-600">⌘</kbd>
+        <span className="ml-2 hidden items-center text-xs text-gray-400 md:flex">
+          <kbd className="rounded-sm border border-gray-300 px-1 py-0.5 dark:border-gray-600">⌘</kbd>
           <span className="mx-0.5">+</span>
-          <kbd className="rounded border border-gray-300 px-1 py-0.5 dark:border-gray-600">K</kbd>
+          <kbd className="rounded-sm border border-gray-300 px-1 py-0.5 dark:border-gray-600">K</kbd>
         </span>
       </button>
       
       {isOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-20">
           <div
-            className="fixed inset-0 bg-gray-500 bg-opacity-25 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-gray-500/25 backdrop-blur-xs transition-opacity"
             onClick={() => setIsOpen(false)}
           ></div>
           
-          <div className="mx-auto max-w-2xl transform overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black ring-opacity-5 transition-all dark:bg-gray-900 dark:ring-gray-700">
+          <div className="mx-auto max-w-2xl transform overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black/5 transition-all dark:bg-gray-900 dark:ring-gray-700">
             <div className="relative">
               <div className="flex items-center border-b border-gray-200 dark:border-gray-700">
                 <SearchIcon className="mx-3 h-5 w-5 text-gray-400" />
                 <input
                   ref={inputRef}
                   type="text"
-                  className="h-12 w-full border-0 bg-transparent text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 dark:text-gray-200"
+                  className="h-12 w-full border-0 bg-transparent text-sm text-gray-800 placeholder:text-gray-400 focus:outline-hidden focus:ring-0 dark:text-gray-200"
                   placeholder="Search documentation..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                 />
                 <button
                   onClick={() => setIsOpen(false)}
+                  aria-label="Close search"
                   className="mr-3 rounded-md p-1 hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
                   <XIcon className="h-5 w-5 text-gray-400" />

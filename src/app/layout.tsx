@@ -27,13 +27,24 @@ export const metadata = {
   },
 };
 
+// Runs before the first paint. A choice made with the button wins over the system setting.
+const themeScript = `try {
+  var saved = localStorage.getItem('darkMode');
+  if (saved ? saved === 'true' : matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+} catch (e) {}`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`${inter.className} bg-white dark:bg-gray-900 antialiased`}>
         <div className="flex min-h-screen flex-col">
           <Header />

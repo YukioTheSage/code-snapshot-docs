@@ -1,33 +1,35 @@
 // src/components/layout/Sidebar.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { docGroups } from '@/lib/docs-nav';
 
+// The group that holds the current page starts open
+function groupsFor(pathname: string): Record<string, boolean> {
+  return Object.fromEntries(
+    docGroups.map((group) => [
+      group.title,
+      group.pages.some(
+        (link) => pathname === link.href || (pathname.startsWith(link.href) && link.href !== '/docs')
+      ),
+    ])
+  );
+}
+
 export default function Sidebar({ className = '' }: { className?: string }) {
   const pathname = usePathname();
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
-  
-  // Initialize expanded state based on current path
-  useEffect(() => {
-    const initialExpandedGroups: Record<string, boolean> = {};
-    
-    docGroups.forEach((group) => {
-      // Expand the group if the current path matches any of its links
-      const shouldExpand = group.pages.some((link) => 
-        pathname === link.href || 
-        (pathname.startsWith(link.href) && link.href !== '/docs')
-      );
-      
-      initialExpandedGroups[group.title] = shouldExpand;
-    });
-    
-    setExpandedGroups(initialExpandedGroups);
-  }, [pathname]);
-  
+  const [expandedGroups, setExpandedGroups] = useState(() => groupsFor(pathname));
+  const [shownPath, setShownPath] = useState(pathname);
+
+  // Start again from the current page's group after a page change
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setExpandedGroups(groupsFor(pathname));
+  }
+
   const toggleGroup = (groupTitle: string) => {
     setExpandedGroups((prev) => ({
       ...prev,

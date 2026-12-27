@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@config '../../tailwind.config.mjs';
 
 /* Custom scrollbar for Webkit browsers */
 ::-webkit-scrollbar {
@@ -31,7 +30,7 @@
 
 /* Focus outline for keyboard users */
 *:focus-visible {
-  @apply outline-none ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-gray-900;
+  @apply outline-hidden ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-gray-900;
 }
 
 /* Animation for page transitions */
@@ -53,19 +52,21 @@
   }
 }
 
-/* MDX content custom styles */
-.mdx-content {
-  @apply prose prose-indigo dark:prose-invert max-w-none;
-}
+/* MDX content custom styles. In a layer, so that classes on an element win over them */
+@layer components {
+  .mdx-content {
+    @apply prose prose-indigo dark:prose-invert max-w-none;
+  }
 
-.mdx-content pre {
-  @apply !bg-gray-800 dark:!bg-gray-900;
-}
+  .mdx-content pre {
+    @apply bg-gray-800! dark:bg-gray-900!;
+  }
 
-.mdx-content code {
-  @apply rounded-md bg-gray-100 px-1 py-0.5 text-indigo-600 dark:bg-gray-800 dark:text-indigo-400;
-}
+  .mdx-content code {
+    @apply rounded-md bg-gray-100 px-1 py-0.5 text-indigo-600 dark:bg-gray-800 dark:text-indigo-400;
+  }
 
-.mdx-content pre code {
-  @apply !bg-transparent !p-0 !text-gray-200 dark:!text-gray-200;
+  .mdx-content pre code {
+    @apply bg-transparent! p-0! text-gray-200! dark:text-gray-200!;
+  }
 }

@@ -11,10 +11,10 @@ export const metadata = {
 
 export default function DocsPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="mb-6 flex justify-between">
-        <h1 className="text-4xl font-bold">CodeLapse Documentation</h1>
-        <div className="hidden md:block">
+    <div>
+      <div className="not-prose mb-8 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-4xl font-bold text-gray-900 dark:text-white">CodeLapse Documentation</h1>
+        <div>
           <DocSearch entries={getSearchIndex()} />
         </div>
       </div>
@@ -56,7 +56,7 @@ function DocCard({
   return (
     <Link
       href={href}
-      className="block rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+      className="block rounded-lg border border-gray-200 bg-white p-6 shadow-xs transition-all hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
     >
       <div className="flex items-center gap-4">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-2xl dark:bg-indigo-900">

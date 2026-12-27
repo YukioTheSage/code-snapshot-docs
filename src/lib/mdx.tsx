@@ -5,7 +5,7 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import remarkGfm from 'remark-gfm';
-import React from 'react';
+import React, { type ComponentProps } from 'react';
 import Link from 'next/link';
 
 import CodeBlock from '@/app/docs/CodeBlock';
@@ -31,12 +31,13 @@ const linkClass =
 // Custom components for MDX rendering
 const components = {
   // A fenced block arrives as <pre><code className="language-x">
-  pre: ({ children }: any) => {
-    const language = /language-(\S+)/.exec(children?.props?.className ?? '')?.[1];
-    return <CodeBlock language={language}>{children?.props?.children ?? children}</CodeBlock>;
+  pre: ({ children }: ComponentProps<'pre'>) => {
+    const code = React.isValidElement<ComponentProps<'code'>>(children) ? children.props : undefined;
+    const language = /language-(\S+)/.exec(code?.className ?? '')?.[1];
+    return <CodeBlock language={language}>{code?.children ?? children}</CodeBlock>;
   },
-  a: ({ href, children }: any) =>
-    href?.startsWith('http') ? (
+  a: ({ href = '', children }: ComponentProps<'a'>) =>
+    href.startsWith('http') ? (
       <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
         {children}
       </a>
@@ -45,17 +46,17 @@ const components = {
         {children}
       </Link>
     ),
-  table: (props: any) => (
+  table: (props: ComponentProps<'table'>) => (
     <div className="overflow-x-auto">
       <table {...props} />
     </div>
   ),
   // Notes, without the italics and quotation marks of a quote
-  blockquote: ({ children }: any) => (
+  blockquote: ({ children }: ComponentProps<'blockquote'>) => (
     <blockquote className="not-italic [&_p]:before:content-none [&_p]:after:content-none">{children}</blockquote>
   ),
-  kbd: ({ children }: any) => (
-    <kbd className="whitespace-nowrap rounded bg-gray-100 px-2 py-0.5 text-xs dark:bg-gray-800">
+  kbd: ({ children }: ComponentProps<'kbd'>) => (
+    <kbd className="whitespace-nowrap rounded-sm bg-gray-100 px-2 py-0.5 text-xs dark:bg-gray-800">
       {children}
     </kbd>
   ),

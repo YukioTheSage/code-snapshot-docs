@@ -1,7 +1,7 @@
 // src/components/layout/Header.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { MoonIcon, SunIcon, Bars3Icon as MenuIcon, XMarkIcon as XIcon } from '@heroicons/react/24/outline';
@@ -13,30 +13,25 @@ const navigation = [
   { name: 'GitHub', href: REPO_URL },
 ];
 
+// The "dark" class on <html> is the theme. The script in the root layout sets it before the first paint.
+function subscribeToTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  return () => observer.disconnect();
+}
+
+const isDark = () => document.documentElement.classList.contains('dark');
+
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useSyncExternalStore(subscribeToTheme, isDark, () => false);
   const pathname = usePathname();
-  
-  // Check for dark mode preference on component mount
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isDarkMode = localStorage.getItem('darkMode') === 'true' || 
-        window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setDarkMode(isDarkMode);
-      if (isDarkMode) {
-        document.documentElement.classList.add('dark');
-      }
-    }
-  }, []);
 
-  // Toggle dark mode
+  // Toggle dark mode, and remember the choice
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('darkMode', (!darkMode).toString());
-      document.documentElement.classList.toggle('dark');
-    }
+    const next = !isDark();
+    document.documentElement.classList.toggle('dark', next);
+    localStorage.setItem('darkMode', String(next));
   };
 
   return (
@@ -115,7 +110,7 @@ export default function Header() {
       {/* Mobile menu, show/hide based on menu open state */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div className="fixed inset-0 bg-gray-600 bg-opacity-75" onClick={() => setMobileMenuOpen(false)} />
+          <div className="fixed inset-0 bg-gray-600/75" onClick={() => setMobileMenuOpen(false)} />
           
           <div className="fixed inset-y-0 right-0 flex max-w-xs w-full flex-col bg-white dark:bg-gray-900 py-6 px-6 shadow-xl">
             <div className="mb-8 flex items-center justify-between">

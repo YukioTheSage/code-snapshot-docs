@@ -2,9 +2,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  images: {
-    domains: [],
-  },
+  transpilePackages: ['next-mdx-remote'],
   // Optional: Configure rewrites for cleaner URLs
   async rewrites() {
     return [
