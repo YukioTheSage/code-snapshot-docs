@@ -16,13 +16,13 @@ export default function CTA() {
           <div className="mt-8 flex justify-center gap-4">
             <Link
               href="/docs/getting-started"
-              className="rounded-md bg-white px-5 py-3 text-base font-medium text-indigo-700 shadow hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-700"
+              className="rounded-md bg-white px-5 py-3 text-base font-medium text-indigo-700 shadow-sm hover:bg-indigo-50 focus:outline-hidden focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-700"
             >
               Get Started
             </Link>
             <Link
               href={MARKETPLACE_URL}
-              className="rounded-md border border-white bg-transparent px-5 py-3 text-base font-medium text-white hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-700"
+              className="rounded-md border border-white bg-transparent px-5 py-3 text-base font-medium text-white hover:bg-indigo-800 focus:outline-hidden focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-700"
               target="_blank"
               rel="noopener noreferrer"
             >
