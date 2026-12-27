@@ -28,9 +28,11 @@
   background-color: #6b7280;
 }
 
-/* Focus outline for keyboard users */
-*:focus-visible {
-  @apply outline-hidden ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-gray-900;
+/* Focus outline for keyboard users. In a layer, so that an element's own focus classes win */
+@layer base {
+  *:focus-visible {
+    @apply outline-hidden ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-gray-900;
+  }
 }
 
 /* Animation for page transitions */
