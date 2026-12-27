@@ -1,15 +1,38 @@
 // src/components/docs/DocSearch.tsx
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { MagnifyingGlassIcon as SearchIcon, XMarkIcon as XIcon } from '@heroicons/react/24/outline';
 
-export default function DocSearch() {
+import type { SearchEntry } from '@/lib/mdx';
+
+const MAX_RESULTS = 8;
+
+/** Sections with all words of the query. Those with a word in the title come first. */
+function search(entries: SearchEntry[], query: string) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+
+  return entries
+    .map((entry) => {
+      const title = `${entry.page} ${entry.title}`.toLowerCase();
+      const text = entry.text.toLowerCase();
+      if (!words.every((word) => title.includes(word) || text.includes(word))) return null;
+
+      const position = Math.max(0, text.indexOf(words[0]) - 40);
+      const excerpt = `${position > 0 ? '...' : ''}${entry.text.slice(position, position + 140)}...`;
+      return { ...entry, excerpt, score: words.filter((word) => title.includes(word)).length };
+    })
+    .filter((result): result is NonNullable<typeof result> => result !== null)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, MAX_RESULTS);
+}
+
+export default function DocSearch({ entries }: { entries: SearchEntry[] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
+  const results = useMemo(() => search(entries, query), [entries, query]);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -41,54 +64,10 @@ export default function DocSearch() {
     }
   }, [isOpen]);
 
-  // Mock search for now (replace with real search later)
-  const handleSearch = async (searchQuery: string) => {
-    if (!searchQuery.trim()) {
-      setResults([]);
-      return;
-    }
-    
-    setLoading(true);
-    
-    try {
-      // In a real implementation, this would call your search API
-      // For now, we'll just simulate some results
-      await new Promise((resolve) => setTimeout(resolve, 300));
-      
-      const mockResults = [
-        {
-          title: 'Creating Snapshots',
-          href: '/docs/user-guide/creating-snapshots',
-          excerpt: '...learn how to create snapshots with a single keystroke...',
-        },
-        {
-          title: 'Snapshot Explorer',
-          href: '/docs/user-guide/snapshot-explorer',
-          excerpt: '...browse your snapshot history in the dedicated sidebar panel...',
-        },
-        {
-          title: 'Git Integration',
-          href: '/docs/git-companion',
-          excerpt: '...use Code Snapshots alongside Git for an optimal workflow...',
-        },
-      ].filter((item) => 
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.excerpt.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-      
-      setResults(mockResults);
-    } catch (error) {
-      console.error('Search error:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleResultClick = (href: string) => {
     router.push(href);
     setIsOpen(false);
     setQuery('');
-    setResults([]);
   };
 
   return (
@@ -123,10 +102,7 @@ export default function DocSearch() {
                   className="h-12 w-full border-0 bg-transparent text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 dark:text-gray-200"
                   placeholder="Search documentation..."
                   value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    handleSearch(e.target.value);
-                  }}
+                  onChange={(e) => setQuery(e.target.value)}
                 />
                 <button
                   onClick={() => setIsOpen(false)}
@@ -138,11 +114,7 @@ export default function DocSearch() {
               
               {query.trim() !== '' && (
                 <div className="max-h-80 overflow-y-auto p-2">
-                  {loading ? (
-                    <div className="p-4 text-center text-sm text-gray-500">
-                      Searching...
-                    </div>
-                  ) : results.length > 0 ? (
+                  {results.length > 0 ? (
                     <ul className="divide-y divide-gray-200 dark:divide-gray-700">
                       {results.map((result, index) => (
                         <li key={index}>
@@ -151,7 +123,7 @@ export default function DocSearch() {
                             onClick={() => handleResultClick(result.href)}
                           >
                             <h3 className="text-sm font-medium text-gray-900 dark:text-white">
-                              {result.title}
+                              {result.title === result.page ? result.title : `${result.page}: ${result.title}`}
                             </h3>
                             <p className="text-xs text-gray-500 dark:text-gray-400">
                               {result.excerpt}

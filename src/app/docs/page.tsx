@@ -1,94 +1,65 @@
 // src/app/docs/page.tsx
 import Link from 'next/link';
-import Image from 'next/image';
 import DocSearch from './DocSearch';
+import { docPages } from '@/lib/docs-nav';
+import { getSearchIndex } from '@/lib/mdx';
 
 export const metadata = {
   title: 'Documentation',
-  description: 'Code Snapshots documentation - Learn how to use the VS Code extension',
+  description: 'How to use CodeLapse, the snapshot tool for VS Code and the command line',
 };
 
 export default function DocsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="mb-6 flex justify-between">
-        <h1 className="text-4xl font-bold">Code Snapshots Documentation</h1>
+        <h1 className="text-4xl font-bold">CodeLapse Documentation</h1>
         <div className="hidden md:block">
-          <DocSearch />
+          <DocSearch entries={getSearchIndex()} />
         </div>
       </div>
-      
+
       <p className="text-xl text-gray-700 dark:text-gray-300">
-        Code Snapshots is a lightweight companion to Git that focuses on your personal development workflow. This extension allows you to take point-in-time snapshots of your code and easily navigate between them with a single keystroke.
+        CodeLapse saves local snapshots of your project, so you can compare your work, get a file back, or return to an
+        earlier state. Use it in VS Code, in a terminal, or both.
       </p>
-      
-      <div className="my-6">
-        <Image
-          src="/images/snapshot-explorer-view.png"
-          alt="Code Snapshots Explorer View"
-          width={800}
-          height={500}
-          className="rounded-lg border border-gray-200 shadow-md dark:border-gray-700"
-        />
-      </div>
-      
+
+      <p>
+        These docs describe the released versions: extension 0.9.6 and command line 2.0.0. See{' '}
+        <Link href="/docs/roadmap">Releases and Roadmap</Link> for what comes next.
+      </p>
+
       <h2 className="text-2xl font-semibold mt-8">Documentation Sections</h2>
-      
-      <div className="grid gap-6 md:grid-cols-2">
-        <DocCard
-          title="Getting Started"
-          description="Install the extension and learn the basics of taking snapshots."
-          href="/docs/getting-started"
-          icon="📥"
-        />
-        <DocCard
-          title="User Guide"
-          description="Comprehensive guide to using all features of Code Snapshots."
-          href="/docs/user-guide"
-          icon="📖"
-        />
-        <DocCard
-          title="Git Companion Guide"
-          description="Learn how to use Code Snapshots alongside Git for optimal workflow."
-          href="/docs/git-companion"
-          icon="🔄"
-        />
-        <DocCard
-          title="Developer Guide"
-          description="Technical details for contributing to Code Snapshots."
-          href="/docs/developer-guide"
-          icon="👩‍💻"
-        />
-        <DocCard
-          title="Roadmap"
-          description="Planned features and future enhancements."
-          href="/docs/roadmap"
-          icon="🛣️"
-        />
-        <DocCard
-          title="Troubleshooting"
-          description="Solutions for common issues and questions."
-          href="/docs/troubleshooting"
-          icon="🔧"
-        />
+
+      <div className="not-prose grid gap-6 md:grid-cols-2">
+        {docPages
+          .filter((page) => page.slug)
+          .map((page) => (
+            <DocCard key={page.href} {...page} />
+          ))}
       </div>
     </div>
   );
 }
 
-function DocCard({ title, description, href, icon }: { 
-  title: string; 
-  description: string; 
-  href: string; 
-  icon: string;
+function DocCard({
+  title,
+  description,
+  href,
+  icon,
+}: {
+  title: string;
+  description?: string;
+  href: string;
+  icon?: string;
 }) {
   return (
-    <Link 
+    <Link
       href={href}
       className="block rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
     >
       <div className="flex items-center gap-4">
-        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-100 text-2xl dark:bg-indigo-900">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-2xl dark:bg-indigo-900">
           {icon}
         </div>
         <div>

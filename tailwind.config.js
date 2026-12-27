@@ -5,6 +5,7 @@ module.exports = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/lib/**/*.{ts,tsx}',
   ],
   darkMode: 'class', // 'media' or 'class'
   theme: {
@@ -28,19 +29,9 @@ module.exports = {
       typography: (theme) => ({
         DEFAULT: {
           css: {
-            color: theme('colors.gray.700'),
-            h1: {
-              color: theme('colors.gray.900'),
-              fontWeight: '700',
-            },
-            h2: {
-              color: theme('colors.gray.900'),
-              fontWeight: '600',
-            },
-            h3: {
-              color: theme('colors.gray.900'),
-              fontWeight: '600',
-            },
+            h1: { fontWeight: '700' },
+            h2: { fontWeight: '600' },
+            h3: { fontWeight: '600' },
             code: {
               color: theme('colors.indigo.600'),
               backgroundColor: theme('colors.indigo.50'),
@@ -68,21 +59,16 @@ module.exports = {
             },
           },
         },
-        dark: {
+        // Used with dark:prose-invert. The other colors come from the plugin.
+        invert: {
           css: {
-            color: theme('colors.gray.300'),
-            h1: {
-              color: theme('colors.white'),
-            },
-            h2: {
-              color: theme('colors.white'),
-            },
-            h3: {
-              color: theme('colors.white'),
-            },
             code: {
               color: theme('colors.indigo.400'),
               backgroundColor: theme('colors.gray.800'),
+            },
+            'pre code': {
+              color: 'inherit',
+              backgroundColor: 'transparent',
             },
             a: {
               color: theme('colors.indigo.400'),

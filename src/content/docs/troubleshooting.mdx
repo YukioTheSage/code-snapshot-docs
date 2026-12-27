@@ -1,0 +1,90 @@
+---
+title: "Troubleshooting"
+description: "Fix common problems with the CodeLapse extension and command line."
+---
+
+# Troubleshooting
+
+## Start here
+
+- **VS Code:** run **Snapshots: Run Diagnostics** (<kbd>Ctrl+Alt+D</kbd>, <kbd>Cmd+Alt+D</kbd> on macOS), then read the **CodeLapse** output channel. **Snapshots: Show Extension Logs** opens it too.
+- **Terminal:** run `codelapse diagnostics health`. It checks that every snapshot can still be read.
+
+## In VS Code
+
+### There is no Snapshots icon, or the views are missing
+
+Open a folder with **File > Open Folder**. CodeLapse works on a folder, not on single files. It needs VS Code 1.85.0 or later.
+
+### "Nothing to snapshot"
+
+Your files on disk are the same as in the last snapshot. Save your files and try again.
+
+### A file is missing from a snapshot
+
+- Save it first. Text you have not saved is not in snapshots.
+- Look in `.gitignore`. If there is a `.snapshotignore`, only that one counts.
+- The content of binary files and of files over 10 MB is not saved.
+- Files in `.git`, `node_modules`, `venv` and `.venv` are always left out.
+
+### Snapshots are missing from the list
+
+1. Run **Snapshots: Clear All Filters**.
+2. If you took them in a terminal, run **Developer: Reload Window**. The extension reads the snapshot folder when the window opens.
+3. If they are still missing, but their folders are in `.snapshots/`, have the list made again: close VS Code, copy the whole `.snapshots` folder somewhere safe, delete only `.snapshots/index.json`, and open the project again.
+
+Older snapshots are deleted when there are more than `maxSnapshots`, which is 50 by default.
+
+### I restored the wrong snapshot
+
+If you used **Restore**, open **Auto Snapshots**, find the newest one called "Backup before restoring ...", and restore it.
+
+The previous and next shortcuts make no backup. Only work that was in a snapshot can come back.
+
+### A restore says that files were skipped
+
+An older snapshot that this one was built on is gone or damaged, so some files could not be put together. CodeLapse then deletes nothing in your project.
+
+### A shortcut does nothing
+
+Another program or extension may use it. Open **Keyboard Shortcuts** in VS Code, search for `Snapshots:` and choose other keys.
+
+### Automatic snapshots do not appear
+
+- They are off by default. See [Automatic snapshots](/docs/user-guide#automatic-snapshots).
+- They need VS Code to be open, and something to have changed.
+- They are in the **Auto Snapshots** view, not in **My Snapshots**.
+
+## In a terminal
+
+### `codelapse: command not found`
+
+Run `npm install -g codelapse-cli`, then open a new terminal. If it is still not found, the folder for npm's global programs is not in your `PATH`. `npm config get prefix` shows where it is.
+
+### "IPC mode not available - extension not running"
+
+You are not in a project folder. Go to a folder that has `.git` or `package.json`, or to one inside it.
+
+### "Method ... is not available in standalone mode"
+
+This command is answered by the extension. Open the project in VS Code with CodeLapse installed, and run it again. [What needs VS Code](/docs/cli#what-needs-vs-code) lists these commands.
+
+### "Refusing to write the snapshot over a dirty working tree"
+
+`git commit` needs a clean `git status`. Commit or stash your changes, and add `.snapshots/` to `.gitignore`.
+
+### "Ambiguous snapshot id"
+
+What you typed fits several snapshots. Use more of the ID, or its last part after the dash.
+
+### My script gets no JSON
+
+Remove `--silent`. It hides the JSON too, for most commands.
+
+### `rules test` finds no files
+
+In CLI 2.0.0, `codelapse rules test` finds nothing, also when files match. It does not mean that your rule is wrong.
+
+## Still stuck?
+
+Look for your problem in the [issues on GitHub](https://github.com/YukioTheSage/code-snapshots/issues), or open a new one. Say which versions of CodeLapse, VS Code and your system you use, what you did, and what the output channel shows. Remove secrets from logs first.

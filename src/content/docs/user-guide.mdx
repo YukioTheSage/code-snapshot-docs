@@ -1,214 +1,135 @@
 ---
 title: "User Guide"
-description: "A detailed user guide for the Code Snapshots extension in VS Code."
+description: "Take, browse, compare and restore snapshots with the CodeLapse extension for VS Code."
 ---
 
-# Code Snapshots - User Guide
+# User Guide
 
-Code Snapshots is a lightweight companion to Git that focuses on your personal development workflow. This extension allows you to take point-in-time snapshots of your code and easily navigate between them, providing a frictionless safety net alongside traditional version control systems.
+This page covers the VS Code extension, version 0.9.6. To install it, see [Getting Started](/docs/getting-started). For the terminal, see [Command Line](/docs/cli).
 
-## Getting Started
+## Taking snapshots
 
-### Installation
+Press <kbd>Ctrl+Alt+S</kbd> (<kbd>Cmd+Alt+S</kbd> on macOS), or run **Snapshots: Take Snapshot** from the Command Palette. Then choose a type:
 
-1. Install the "Code Snapshots" extension from the VS Code Marketplace.
-2. Reload VS Code when prompted.
-3. Open a workspace folder you want to take snapshots in. The extension primarily works at the workspace level.
-4. The extension activates automatically. You should see a history icon (`$(history)`) and snapshot status in the bottom-left status bar.
+| Type | What it asks | What it holds |
+| --- | --- | --- |
+| **Quick Snapshot** | A description | All files that are not ignored |
+| **Detailed Snapshot** | Description, tags, task reference, notes, favorite | All files that are not ignored |
+| **Selective Snapshot** | Which files, then the same as Detailed | Only the files you choose |
 
-![Status Bar Indicator Screenshot](images/status-bar-indicator.png)
+Good to know:
 
-No complex setup or initialization (`git init`-like command) is required.
+- **Save first.** Snapshots read files from disk, so text you have not saved is not in them.
+- If nothing changed since the last snapshot, no new one is made.
+- After 15 minutes with saved changes and no snapshot, a message reminds you once.
 
-### Basic Usage
+## Browsing snapshots
 
-#### Taking Snapshots
+Click the history icon in the Activity Bar to open **Snapshots**. It has three views:
 
-1. Make changes to your code.
-2. Press `Ctrl+Alt+S` (or `Cmd+Alt+S` on Mac), or run the "Snapshots: Take Snapshot" command from the Command Palette (`Ctrl+Shift+P`).
-3. You'll be prompted to select the type of snapshot:
+- **My Snapshots**: the ones you took
+- **Auto Snapshots**: the ones made by a timer or a rule
+- **Settings**: the most used settings and your API keys
 
-![Snapshot Type Quick Pick Screenshot](images/snapshot-type-quick-pick.png)
+Snapshots are grouped into Today, Yesterday, This Week, Last Week and Older. Expand one to see its files, marked as added, modified or deleted. Click a file to see its differences from your current one. Only changed files are shown at first. **Snapshots: Toggle Show Only Changed Files** switches to all files and back.
 
-- **Quick Snapshot**: Fastest option. Only asks for a brief description. Includes all non-ignored files.
-- **Detailed Snapshot**: Lets you add tags, notes, task references, and mark it as a favorite.
-- **Selective Snapshot**: Choose _specific files_, then add context.
+Clicking a snapshot lists the files that changed in it. Choose one to see its differences from your current file.
 
-4. Follow prompts for:
-   - **Description** (all types)
-   - **Select Files** (Selective only)
-   - **Tags**, **Task Reference**, **Notes**, **Favorite** (Detailed/Selective)
+The status bar shows how long ago the last snapshot was, and where you are:
 
-![Selective Snapshot File Selection Screenshot](images/selective-snapshot-file-selection.png)
+- `5m ago | snapshot 3/10`: your files are at snapshot 3 of 10.
+- `5m ago | 10 snapshots`: your files are not at any one snapshot, for example in a window you just opened.
 
-5. A progress notification confirms snapshot creation.
-6. Snapshot Explorer and status bar update.
+Click it to pick a snapshot to restore.
 
-#### Viewing Snapshots
+## Filtering
 
-Use the **Snapshot Explorer** in the Activity Bar (history icon `$(history)`).
+The icons in the title of each view filter the list:
 
-![Snapshot Explorer View Screenshot](images/snapshot-explorer-view.png)
+- **By date**: the last 24 hours, 7 days or 30 days
+- **By tags**
+- **By favorites**
+- **By file**: a path or a pattern such as `src/components/*.ts`
 
-- **My Snapshots**: Manual snapshots.
-- **Auto Snapshots**: Automatic snapshots.
-- Grouped by time, expandable to show file changes.
-- Snapshot details include time, favorite status (`$(star-full)`), type, description, tags (`$(tag)`), Git info, and icons (`$(history)`, `$(debug-step-back)`).
+Each one asks whether to filter the active view or both. **Snapshots: Clear All Filters** resets them. While a filter is on, the status bar shows how many are active.
 
-![Expanded Snapshot Screenshot](images/expanded-snapshot.png)
+## Comparing
 
-- File icons:
-  - `$(diff-added)`: Added
-  - `$(diff-modified)`: Modified
-  - `$(diff-removed)`: Deleted
+- **A file with now**: expand a snapshot, right-click the file and choose **Compare File with Workspace**.
+- **A snapshot with now**: right-click the snapshot, choose **Compare with Current**, then pick a file.
 
-Toggle showing changed/all files in settings or via command.
+Comparing changes nothing in your project. To compare two snapshots with each other, use [the CLI](/docs/cli#snapshots).
 
-#### Filtering Snapshots
+## Restoring safely
 
-Use icons in view title bar:
+Right-click a snapshot and choose **Restore**, or press <kbd>Ctrl+Alt+V</kbd> and pick one. This is what happens:
 
-![Filter Icons Screenshot](images/filter-icons.png)
+1. You see which files will be added, changed or deleted, and confirm.
+2. If open files have unsaved changes, you are asked before they are overwritten.
+3. CodeLapse takes a backup snapshot of your saved files, if they changed since the last snapshot. If the backup fails, the restore stops.
+4. Your files are changed to match the snapshot. The message at the end has **Show backup**, which lets you restore the backup.
 
-- **By Date** (`$(calendar)`), **Tags** (`$(tag)`), **Favorites** (`$(star)`), **File Path** (`$(file)`)
-- **Clear All Filters** (`$(clear-all)`)
+Please note:
 
-Filter status shown in status bar (`$(filter)`), clickable to clear.
+- **Files that are not in the snapshot are deleted**, so that your project matches it. Ignored files and binary files are left alone. The backup from step 3 has the deleted files.
+- **Take Snapshot & Restore does not save unsaved text.** Save your files before you choose it.
+- A **selective** snapshot only writes the files it holds and deletes nothing.
+- `Ctrl+Z` does not undo a restore. Restore the backup instead. It is in **Auto Snapshots**, with the tag `backup`.
 
-#### Navigating Snapshots
+### Previous and next
 
-- `Ctrl+Alt+B`: Previous snapshot
-- `Ctrl+Alt+N`: Next snapshot
-- Right-click in Tree View -> **Restore**
-- Command: "Snapshots: View Snapshots" (`Ctrl+Alt+V`)
+<kbd>Ctrl+Alt+B</kbd> and <kbd>Ctrl+Alt+N</kbd> go to the previous or next snapshot. They **restore it at once, with no preview, no question and no backup**. Take a snapshot first if you have work that is in none.
 
-**Restore Process**:
+### A single file
 
-1. **Preview**: Summary of file changes
+Expand a snapshot, right-click the file and choose **Restore This File**. It asks once, then overwrites the file. This makes no backup.
 
-![Snapshot Preview Quick Pick Screenshot](images/snapshot-preview-quick-pick.png)
+## Organizing
 
-2. **Confirm**: Proceed or cancel
-3. **Conflict Check**:
+Right-click a snapshot to edit its tags, notes or task reference, to toggle its favorite status, or to delete it. A deleted snapshot cannot be brought back.
 
-![Conflict Resolution Dialog Screenshot](images/conflict-resolution-dialog.png)
+A favorite is easier to find, but it is **not** protected from the snapshot limit.
 
-   - Overwrite unsaved changes
-   - Take snapshot & restore
-   - Cancel
+## Marks in the editor
 
-#### Comparing Files
+Colored marks next to the line numbers show what changed since the last snapshot: green for added lines, blue for changed ones.
 
-- Right-click -> **Compare File with Workspace**
+## Automatic snapshots
 
-![Diff View Screenshot](images/diff-view.png)
+Automatic snapshots are off until you turn them on. They run while VS Code is open.
 
-- Clicking snapshot opens changed files Quick Pick
+**On a timer:** set `vscode-snapshots.autoSnapshotInterval` to a number of minutes, such as `30`. If nothing changed, no snapshot is made.
 
-#### Restoring Single Files
+**With rules:** run **Snapshots: Manage Auto-Snapshot Rules**, choose **Add New Rule**, and enter a file pattern and a number of minutes. When you save a matching file, or at the check each minute, a rule that is due saves all files that match its pattern. In `settings.json`, rules look like this:
 
-- Right-click -> **Restore This File**
+```json
+{
+  "vscode-snapshots.autoSnapshot.rules": [
+    { "pattern": "src/**/*.ts", "intervalMinutes": 15 },
+    { "pattern": "config/*.json", "intervalMinutes": 30 }
+  ]
+}
+```
 
-#### Editing Snapshot Context
+No setting takes a snapshot before a Git operation. See [Before a Git operation](/docs/git-companion#before-a-git-operation).
 
-- Right-click -> Edit tags, notes, task reference, toggle favorite
+## What a snapshot holds
 
-#### Deleting Snapshots
+A snapshot holds the text of your saved files. Files that did not change point to an earlier snapshot, and changed files are stored as differences, which saves room.
 
-- Right-click -> **Delete** (non-recoverable)
+Not in a snapshot:
 
-#### Editor Change Indicators
+- `.git`, `node_modules`, `venv`, `.venv` and the snapshot folder itself
+- What your `.gitignore` ignores. If the project has a `.snapshotignore`, only that file is used, and `.gitignore` is not read. It has the same format.
+- The content of binary files, such as images, archives and databases. They cannot be restored.
+- Files over 10 MB
 
-![Editor Gutter Indicators Screenshot](images/editor-gutter-indicators.png)
+Everything is in `.snapshots/` in your project. That folder is no backup: if you lose the project folder, you lose the snapshots too.
 
-- Green: Added lines
-- Blue: Modified lines
+## How many are kept
 
-#### Unsaved Changes Notification
+CodeLapse keeps 50 snapshots and deletes the oldest ones beyond that, favorites too. Change this with `vscode-snapshots.maxSnapshots`. To limit the size of the folder as well, set `vscode-snapshots.maxSnapshotStoreBytes`. See [Settings](/docs/settings).
 
-- Shown after inactivity (>15 min), with "Take Snapshot" option
+## Using VS Code and the CLI together
 
-#### Status Bar Indicator
-
-- `$(history) <Time Ago> | <Current/Total> Snapshots`
-- Click = Quick Pick, hover = details
-
-#### Diagnostics
-
-- Run: "Snapshots: Run Diagnostics" (`Ctrl+Alt+D`)
-- Logs to Output panel
-
-## Automatic Snapshots
-
-### Time-Based
-
-- Set interval in settings (e.g., `30` minutes)
-- Appears in Auto Snapshots view
-
-### Rule-Based
-
-- Command: "Manage Auto-Snapshot Rules"
-- Set file pattern and interval
-
-### Before Git Operations
-
-- Auto-snapshot before `git pull`, `merge`, `rebase`
-
-## Git Integration
-
-Use Snapshots for local work, Git for collaboration.
-
-### Git Commit from Snapshot
-
-- Enable in settings
-- Right-click -> **Create Git Commit from Snapshot**
-- Preview, resolve conflicts, commit changes
-
-## Understanding Snapshots
-
-### How It Works
-
-- Stores differential changes in `.snapshots/`
-- Uses `index.json` and `snapshot.json`
-
-### Exclusions
-
-- Ignores `.snapshots/`, binaries, `.gitignore`, `.snapshotignore`, `node_modules/`, etc.
-
-## Settings Reference
-
-| Setting | Description | Default |
-|--------|-------------|---------|
-| `snapshotLocation` | Path for snapshots | `.snapshots` |
-| `maxSnapshots` | Max snapshots to keep | 50 |
-| `autoSnapshotInterval` | Time-based snapshot interval | 0 |
-| `autoSnapshot.rules` | Rules for rule-based snapshots | `[]` |
-| `loggingEnabled` | Enable logging | true |
-| `verboseLogging` | Detailed debug logs | false |
-| `showOnlyChangedFiles` | Show only changed files | true |
-| `git.addCommitInfo` | Store Git info | true |
-| `git.commitFromSnapshotEnabled` | Enable Git commit from snapshot | true |
-| `git.autoSnapshotBeforeOperation` | Auto snapshot before Git ops | false |
-
-## Troubleshooting
-
-- Check Output panel, run Diagnostics
-- Use ignore files to reduce load
-- Check filters and rules
-
-## Tips & Best Practices
-
-- Use descriptive metadata
-- Snapshot often
-- Combine with Git for robust workflows
-- Review [Git Companion Guide](GIT_COMPANION.md)
-
-## Getting Help
-
-- Run Diagnostics, check Output
-- Review this guide and Git guide
-- Visit GitHub repo for issues
-
-## Future Updates
-
-- Track [Roadmap](ROADMAP.md) for upcoming features
+Both use the same `.snapshots/` folder. The extension reads it when the window opens, so snapshots from the CLI show up after **Developer: Reload Window**. Reload before you take or delete snapshots in the editor again, because the extension then writes its own list, without the ones it has not seen. If snapshots are missing from the list, see [Troubleshooting](/docs/troubleshooting#snapshots-are-missing-from-the-list).

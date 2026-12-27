@@ -1,17 +1,14 @@
 // src/components/home/Features.tsx
-import Image from 'next/image';
 import Link from 'next/link';
 
 type FeatureProps = {
   title: string;
   description: string;
   icon: React.ReactNode;
-  imageSrc?: string;
-  imageAlt?: string;
   link?: string;
 };
 
-function Feature({ title, description, icon, imageSrc, imageAlt, link }: FeatureProps) {
+function Feature({ title, description, icon, link }: FeatureProps) {
   const content = (
     <div className="group h-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
       <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white">
@@ -19,20 +16,8 @@ function Feature({ title, description, icon, imageSrc, imageAlt, link }: Feature
       </div>
       <h3 className="mb-2 text-xl font-bold text-gray-900 dark:text-white">{title}</h3>
       <p className="mb-4 text-gray-600 dark:text-gray-400">{description}</p>
-      {imageSrc && (
-        <div className="mt-4 overflow-hidden rounded-lg">
-          <Image
-            src={imageSrc}
-            alt={imageAlt || title}
-            width={400}
-            height={225}
-            className="w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
-          />
-        </div>
-      )}
       {link && (
-        <Link
-          href={link}
+        <span
           className="mt-4 inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
         >
           Learn more
@@ -48,7 +33,7 @@ function Feature({ title, description, icon, imageSrc, imageAlt, link }: Feature
               clipRule="evenodd"
             />
           </svg>
-        </Link>
+        </span>
       )}
     </div>
   );
@@ -66,17 +51,17 @@ export default function Features() {
       <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-3xl text-center md:mx-auto">
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
-            Simple, Seamless Snapshots
+            A way back at every step
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Code Snapshots provides a frictionless way to create point-in-time backups while you code, without the overhead of Git commits.
+            CodeLapse fits between saving a file and making a commit. Try things without filling your Git history.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <Feature
             title="One-Key Snapshots"
-            description="Create instant backups with a single keystroke. No staging, no commit messages, no branches to manage."
+            description="Press Ctrl+Alt+S, or Cmd+Alt+S on a Mac, and type a few words. No staging and no branches."
             icon={
               <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -87,13 +72,12 @@ export default function Features() {
                 />
               </svg>
             }
-            imageSrc="/images/one-key-snapshot.png"
-            link="/docs/user-guide/creating-snapshots"
+            link="/docs/user-guide#taking-snapshots"
           />
 
           <Feature
-            title="Time Travel Navigation"
-            description="Easily jump between snapshots to revisit any point in your development process."
+            title="Restore with a Backup"
+            description="Restore a project or a single file. A full restore in VS Code shows what will change and saves a backup first."
             icon={
               <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -104,13 +88,12 @@ export default function Features() {
                 />
               </svg>
             }
-            imageSrc="/images/time-travel.png"
-            link="/docs/user-guide/navigating-history"
+            link="/docs/user-guide#restoring-safely"
           />
 
           <Feature
-            title="Git Companion"
-            description="Works alongside Git without replacing it. Get the best of both version control worlds."
+            title="Next to Git"
+            description="Keep small steps for yourself and commit what you want to share. You can also turn a snapshot into a commit."
             icon={
               <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -121,13 +104,12 @@ export default function Features() {
                 />
               </svg>
             }
-            imageSrc="/images/git-companion.png"
             link="/docs/git-companion"
           />
 
           <Feature
-            title="Rich Context"
-            description="Add tags, notes, and references to your snapshots for better organization and searchability."
+            title="Easy to Find"
+            description="Add tags, notes, task references and favorites, and filter by date, tag or file."
             icon={
               <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -138,13 +120,12 @@ export default function Features() {
                 />
               </svg>
             }
-            imageSrc="/images/enhanced-context.png"
-            link="/docs/user-guide/enhanced-snapshot-context"
+            link="/docs/user-guide#filtering"
           />
 
           <Feature
-            title="Powerful Filtering"
-            description="Find exactly what you need with filtering by date, tags, favorites, and file paths."
+            title="Works in the Terminal"
+            description="Use the same snapshots in scripts and CI with the codelapse command. VS Code is not needed, and answers can be JSON."
             icon={
               <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -155,13 +136,12 @@ export default function Features() {
                 />
               </svg>
             }
-            imageSrc="/images/filtering.png"
-            link="/docs/user-guide/filtering"
+            link="/docs/cli"
           />
 
           <Feature
-            title="Selective Snapshots"
-            description="Choose specific files to include in your snapshot for more focused version control."
+            title="A Safety Net for AI Agents"
+            description="Let your coding agent take a snapshot before it starts, so you can see what it did and go back."
             icon={
               <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -172,8 +152,7 @@ export default function Features() {
                 />
               </svg>
             }
-            imageSrc="/images/selective-snapshots.png"
-            link="/docs/user-guide/selective-snapshots"
+            link="/docs/ai-agents"
           />
         </div>
       </div>

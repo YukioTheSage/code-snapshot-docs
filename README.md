@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodeLapse docs
 
-## Getting Started
+The website and documentation of [CodeLapse](https://github.com/YukioTheSage/code-snapshots), which saves local snapshots of a project in VS Code and on the command line. It is made with Next.js and MDX.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. `npm run build` makes the version for production, and fails if a page cannot be compiled.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Change a page
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To change | Edit |
+| --- | --- |
+| The text of a docs page | `src/content/docs/<page>.mdx` |
+| The order of pages, the sidebar and the overview | `src/lib/docs-nav.ts` |
+| The home page | `src/components/home/` |
+| Links to GitHub, the Marketplace and npm | `src/lib/site.ts` |
 
-## Learn More
+To add a page:
 
-To learn more about Next.js, take a look at the following resources:
+1. Write `src/content/docs/<page>.mdx`, with a `title` and `description` at the top.
+2. Copy the folder of another page in `src/app/docs/` and change the name in its `page.tsx`.
+3. Add the page to `src/lib/docs-nav.ts`. The sidebar, the previous and next links, the overview and the search use this list.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Keep the docs true
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Describe only what people can install: check the [Marketplace](https://marketplace.visualstudio.com/items?itemName=YukioTheSage.vscode-snapshots) and [npm](https://www.npmjs.com/package/codelapse-cli), and not only the repository.
+- Put what is not released yet on the page Releases and Roadmap, and mark it as "Not released yet" elsewhere.
+- After a release, update the versions in `roadmap.mdx`, `getting-started.mdx`, `user-guide.mdx`, `cli.mdx` and `src/app/docs/page.tsx`.

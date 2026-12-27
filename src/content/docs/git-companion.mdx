@@ -1,137 +1,115 @@
 ---
-title: "Git Companion Guide"
-description: "A supplementary guide for using Code Snapshots with Git."
+title: "Git Companion"
+description: "How CodeLapse snapshots and Git commits work together."
 ---
 
-# Code Snapshots and Git: Perfect Companions
+# Git Companion
 
-This guide explains how to effectively use Code Snapshots alongside Git for an optimal development workflow.
+Git keeps the history that you share. CodeLapse keeps the steps in between, which are only for you. Snapshots work without Git, and they never change your Git history by themselves.
 
-## Two Tools, Different Purposes
+## Which one to use
 
-**Git** is designed for:
+| You want to | Use |
+| --- | --- |
+| Try an idea and maybe throw it away | Snapshot |
+| Save work that does not run yet | Snapshot |
+| Have a way back before a merge or rebase | Snapshot |
+| Finish a feature or a fix | Commit |
+| Share work with others, or review it | Commit and push |
+| Have a copy on another computer | Commit and push |
 
-- Formal version control with logical commits
-- Team collaboration
-- Code sharing and distribution
-- Long-term project history
-- Branching and merging features
-- Remote backups and synchronization
+Snapshots are in your project folder, so they are no backup of it.
 
-**Code Snapshots** is designed for:
+## Keep snapshots out of Git
 
-- Personal development workflow
-- Rapid experimentation & quick reverts
-- Work-in-progress protection ("micro-commits")
-- Moment-in-time captures without polluting Git history
-- Quick navigation between recent development states
-- Minimal-overhead versioning for individual workstreams
-- Capturing state _before_ complex Git operations
+Add these lines to `.gitignore`. CodeLapse does not do it for you:
 
-## When to Use Each Tool
+```text
+.snapshots/
+.vscode/codelapse-connection.json
+```
 
-### Use Code Snapshots When:
+Without the first line, `git add .` also adds your snapshots, which can hold files such as `.env`. The second file holds a session token of the extension.
 
-- **Experimenting with code** — Take quick snapshots as you try different approaches (`Ctrl+Alt+S`).
-- **Between Git commits** — Create frequent checkpoints as you work toward your next commit.
-- **Learning or exploring unfamiliar code** — Snapshot before making changes.
-- **Before risky operations** — Snapshot before Git operations like `merge`, `rebase`, or `pull`.
-- **During debugging sessions** — Capture states while tracking down bugs.
-- **Quick safety net** — One keystroke for peace of mind.
-- **Personal "save points"** — Checkpoints outside Git history.
-- **Refactoring** — Snapshot before and after major changes.
+## A working day with both
 
-### Use Git When:
+1. Get the newest code with Git and make a branch.
+2. Take a snapshot such as `Start of feature/new-widget`.
+3. Work, and take a snapshot whenever something works or before you try something else.
+4. If an idea fails, restore the snapshot from before it.
+5. When the work is done, commit it with Git and push it.
 
-- **Completing a logical feature/fix** — Commit meaningful, testable changes.
-- **Sharing code with teammates** — Push your commits.
-- **Creating releases** — Tag milestones.
-- **Parallel development** — Use branches.
-- **Open source contributions** — Make pull requests.
-- **Documenting project history** — Craft clear commit messages.
-- **Remote backup** — Push to remote repos.
+By default each snapshot remembers the branch and commit you were on, so you can see later where it belongs.
 
-## Ideal Combined Workflow
-
-1. **Start with Git** — Clone your repo and check out the branch.
-2. **Snapshot before changes** — `Ctrl+Alt+S` with a description like "Clean state from git pull".
-3. **Work and snapshot frequently** — Every 15–30 minutes or after major changes.
-4. **Commit to Git when ready** — After passing tests.
-5. **Snapshot before Git network ops** — `pull`, `merge`, `rebase`. Enable auto-snapshot for this.
-6. **Sync with Git** — Pull teammate changes, resolve conflicts.
-7. **Repeat** — Continue the cycle.
-
-## Real-World Scenarios
-
-### Scenario 1: Experimental Feature Development
+### Example: two ways to solve a problem
 
 ```bash
 git checkout -b feature/new-widget
+codelapse snapshot create "Start new widget"
+# Try the first way.
+codelapse snapshot create "First way: works, but slow"
+codelapse snapshot restore <id of the start> --backup
+# Try the second way.
+codelapse snapshot create "Second way: done, with tests"
+git add src tests
+git commit -m "feat: add new widget"
 ```
 
-- Snapshot: `Ctrl+Alt+S` → "Start feature/new-widget"
-- Try Approach A with snapshots.
-- Restore to original snapshot if needed.
-- Try Approach B with snapshots.
-- Final snapshot → "Approach B - complete with tests"
-- Stage & commit:
+In the terminal, `restore` keeps files that you made since, so delete those of the first way. In VS Code, a restore removes them.
+
+### Example: find a bug
+
+1. Take a snapshot: `Bug 123, before debugging`.
+2. Add as much logging as you like, and find the cause.
+3. Restore the snapshot. The logging is gone.
+4. Make only the fix, and commit it.
+
+## Before a Git operation
+
+**In the released versions, nothing takes a snapshot before a Git operation by itself.** Older versions of this page named a setting for it, `git.autoSnapshotBeforeOperation`. It never worked and was removed in 0.9.6.
+
+Take the snapshot yourself before a `pull`, `merge` or `rebase`. Press <kbd>Ctrl+Alt+S</kbd> (<kbd>Cmd+Alt+S</kbd> on macOS), or run:
 
 ```bash
-git add .
-git commit -m "feat: implement new widget using Approach B"
-git push origin feature/new-widget
+codelapse git auto-commit rebase && git rebase main
 ```
 
-### Scenario 2: Bug Fixing
+`git auto-commit` only takes a snapshot, named after the operation. It makes no commit and does not run Git.
 
-- Checkout bug branch → Snapshot: "Buggy state for issue #123"
-- Add debug logs, test fixes with snapshots
-- Restore and retry if a fix fails
-- Implement the correct fix only, then:
+> **Not released yet:** Git hooks that take a snapshot before each `rebase`, `merge` and `push` are finished in version 0.10.0 of the extension and 2.1.0 of the CLI. Neither can be installed yet. See [Releases and Roadmap](/docs/roadmap#finished-but-not-published).
+
+## Make a commit from a snapshot
+
+### In VS Code
+
+1. Right-click a snapshot and choose **Create Git Commit from Snapshot**.
+2. Change the commit message, and press Enter.
+3. Confirm the restore. Your files are changed to match the snapshot, as in [any restore](/docs/user-guide#restoring-safely).
+4. CodeLapse commits all changes to files that Git already tracks.
+
+**New files are not in the commit**, because Git does not track them yet. Look at `git status` before you push, and add them yourself.
+
+To hide this command, set `vscode-snapshots.git.commitFromSnapshotEnabled` to `false`.
+
+### From the command line
 
 ```bash
-git add <fixed_file>
-git commit -m "fix: resolve null pointer exception in calculation\n\nCloses #123"
+codelapse git commit <id> -m "feat: add login"
 ```
 
-### Scenario 3: Code Review Changes
+| Option | What it does |
+| --- | --- |
+| `-m, --message` | The commit message. Without it, one is made for you |
+| `-b, --branch` | Make a new branch for the commit |
+| `-u, --include-untracked` | Also commit files that are new to Git |
+| `-p, --push` | Push the commit |
 
-- Snapshot: "Before addressing PR #45 feedback"
-- Take snapshots for each change
-- Restore and retry as needed
-- Commit changes:
+It refuses if `git status` shows any change, also a new file. So put `.snapshots/` in `.gitignore`, and commit or stash your work first.
+
+To see how a snapshot differs from a commit, give the full hash of the commit. `HEAD` does not work here:
 
 ```bash
-git add .
-git commit --amend
-# or
-git commit -m "chore: address code review feedback for PR #45"
-git push --force-with-lease
+codelapse git compare <id> $(git rev-parse HEAD)
 ```
 
-### Scenario 4: Promoting a Snapshot to a Commit
-
-- Identify desired snapshot
-- Right-click → **Create Git Commit from Snapshot**
-- Edit pre-filled commit message
-- Confirm restore process
-- Changes are staged and committed automatically:
-
-```bash
-git add .
-git commit -m "feat: implement new widget using Approach B"
-```
-
-## Tips for Integration
-
-1. **Use meaningful snapshot descriptions** referencing Git context.
-2. **Snapshot before Git operations** like `pull`, `merge`, `rebase`, etc.
-3. **Enable auto-snapshot** before Git ops via `vscode-snapshots.git.autoSnapshotBeforeOperation`.
-4. **Set up rule-based auto-snapshots** for important files.
-5. **Clean up old snapshots** once committed to Git.
-6. **Use Git for collaboration**, Snapshots for personal safety.
-7. **Enrich snapshot context** with tags, task refs, and notes.
-
-## Conclusion
-
-Git and Code Snapshots are **complementary tools**. Git handles formal versioning and collaboration, while Snapshots offer lightweight safety and flexibility. Used together, they provide a complete development safety net and history navigation toolkit.
+It only looks at files that are in the snapshot.

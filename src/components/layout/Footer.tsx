@@ -1,5 +1,6 @@
 // src/components/layout/Footer.tsx
 import Link from 'next/link';
+import { REPO_URL } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
         <div className="md:flex md:items-center md:justify-between">
           <div className="flex justify-center space-x-6 md:order-2">
             <Link 
-              href="https://github.com/yourusername/vscode-snapshots" 
+              href={REPO_URL}
               className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
               target="_blank"
               rel="noopener noreferrer"
@@ -26,7 +27,7 @@ export default function Footer() {
           
           <div className="mt-8 md:order-1 md:mt-0">
             <p className="text-center text-sm text-gray-500 dark:text-gray-400">
-              &copy; {new Date().getFullYear()} Code Snapshots. All rights reserved.
+              &copy; {new Date().getFullYear()} YukioTheSage. CodeLapse is open source under the MIT License.
             </p>
           </div>
         </div>
