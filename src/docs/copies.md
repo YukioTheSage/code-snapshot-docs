@@ -9,7 +9,7 @@ Agents in [one folder](/docs/one-folder) hear of each other, but their tests sti
 
 ```sh
 codelapse copy add login        # makes ../<project>-copies/login
-codelapse copy list             # what was done in each, and files that several changed
+codelapse copy list             # what was done in each, and shared files
 codelapse copy compare login    # what changed in one, and by which agent
 codelapse copy merge login      # bring the work into the project
 codelapse copy remove login     # when you are done with it
