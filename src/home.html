@@ -1,0 +1,205 @@
+<section id="story" class="story" aria-label="How CodeLapse works, as a story">
+  <div class="fields" aria-hidden="true">
+    <div class="field ink act-hero"><i class="flood red" id="flood-red"></i></div>
+    <div class="field paper"></div>
+    <div class="field ink"><i class="flood pink" id="flood-pink"></i></div>
+    <div class="field paper"></div>
+    <div class="field ink"></div>
+    <div class="field ice"></div>
+  </div>
+  <div class="screen"><canvas id="film" role="img" aria-label="An animated story: three round agents, blue, yellow and pink, work on one project until its tests fail. A small green ball, CodeLapse, saves each edit, finds the one that broke the tests and pulls it out. Later it stops pink before pink writes over a line that blue has just changed."></canvas></div>
+  <div class="acts">
+    <article class="act act-hero on-dark" id="crash"><div class="pin"><div class="copy">
+      <h1>Who broke it?</h1>
+      <p class="lead">Three agents, one folder, two failed tests. CodeLapse saves every edit your coding agents make. Find the bad one, and undo only that.</p>
+      <p class="ask" id="ask">Take a guess:</p>
+      <div class="suspects" role="group" aria-labelledby="ask">
+        <button type="button" class="suspect" data-i="0">{{face 0}}<b>Blue</b><span>“I only added coupons.”</span></button>
+        <button type="button" class="suspect" data-i="1">{{face 1}}<b>Yellow</b><span>“I only added tax.”</span></button>
+        <button type="button" class="suspect" data-i="2">{{face 2}}<b>Pink</b><span>“I only tidied up.”</span></button>
+      </div>
+      <div class="get">{{cmd npm install -g codelapse-cli}}</div>
+    </div></div></article>
+
+    <article class="act on-light" id="saved"><div class="pin"><div class="copy">
+      <h2>Every edit was saved.</h2>
+      <p>You set CodeLapse up once, before the agents start. After that, it takes a snapshot around every step that changes a file. The agents don’t have to do anything.</p>
+      {{cmd codelapse agent setup claude}}
+      <p class="fine">Also for Codex, GitHub Copilot CLI and Cursor. Files that Git ignores are left out.</p>
+    </div></div></article>
+
+    <article class="act on-dark" id="why"><div class="pin"><div class="copy">
+      <h2>Ask the line who wrote it.</h2>
+      <p>Line 8 reads <code>quantity</code>, but the items have a <code>qty</code>. One command names the edit behind it, and what you had asked for.</p>
+      {{cmd codelapse why src/cart.js:8}}
+      <p class="verdict" id="verdict">It was pink, while tidying up.</p>
+      <p class="fine">To see what you asked for, turn on <code>saveAgentRequests</code> first. Colors are ours: CodeLapse tells you the agent, the session and the request.</p>
+    </div></div></article>
+
+    <article class="act on-light" id="undo"><div class="pin"><div class="copy">
+      <h2>Undo one edit. Keep the rest.</h2>
+      <p>Pink’s edit comes out. The coupons before it and the tax after it stay, in the same file. Two failed tests become five passed.</p>
+      {{cmd codelapse agent undo 920c1d1b}}
+      <p class="fine">If a later edit changed the same lines, CodeLapse changes nothing and names the file.</p>
+    </div></div></article>
+
+    <article class="act on-dark" id="clash"><div class="pin"><div class="copy">
+      <h2>Next time, they hear each other.</h2>
+      <p>Same folder, same agents. Pink wants the line that blue has just changed. CodeLapse holds that edit and tells pink who was there, what for and what is new, so pink can build on it.</p>
+      <p class="fine">Works after the same setup, in Claude Code, Codex and GitHub Copilot CLI. Nothing is ever locked: an edit is held once, and if the agent makes it again, it goes through. <a href="{{doc one-folder}}">How it works</a></p>
+    </div></div></article>
+
+    <article class="act on-light" id="copies"><div class="pin"><div class="copy">
+      <h2>Bigger jobs? A copy for each.</h2>
+      <p>Every agent gets a folder of its own with your whole project in it, packages too. You don’t need Git for it. When they are done, the work goes back into one project, line by line.</p>
+      {{cmd codelapse copy add alaska}}
+      {{cmd codelapse copy merge alaska}}
+      <p class="fine">If two copies clash, nothing is merged until you choose. Run your tests afterwards: lines can fit and still be wrong.</p>
+    </div></div></article>
+  </div>
+</section>
+
+<section class="band yellow" id="play" aria-labelledby="play-h">
+  <div class="wide">
+    <div class="head"><h2 id="play-h">Your turn.</h2>
+      <p>Same project, same three requests. Pick a line to see who wrote it, or take a request back and watch the tests.</p></div>
+    <div class="play">
+      <div class="editor"><p class="file" id="play-file">src/cart.js</p>
+        <ol id="code" class="lines" role="list" aria-labelledby="play-file"></ol></div>
+      <div class="side">
+        <div class="term" id="term" aria-live="polite"><p class="cmdline"><span aria-hidden="true">$ </span><span id="t-cmd">codelapse why src/cart.js:8</span></p><div id="t-out"></div></div>
+        <ul class="reqs" id="reqs" role="list" aria-label="Requests"></ul>
+        <div class="tests"><ul id="tests" role="list" aria-label="Tests"></ul><p id="total" role="status"></p></div>
+      </div>
+    </div>
+    <p class="fine">A replica that runs in your browser. The code, requests and test results are from real runs of this small project.</p>
+  </div>
+</section>
+
+<section class="band pinkb" id="check" aria-labelledby="ck-h">
+  <div class="wide checks">
+    <div class="says"><h2 id="ck-h">Tests fail? Your agent hears why.</h2>
+      <p>When tests that passed before start to fail, CodeLapse tells the agent what changed since, who changed it and what each one was asked. So it can repair the code and keep every request.</p>
+      <p>You can ask for the same note yourself:</p>
+      {{cmd codelapse check npm test}}
+      <p class="fine">Claude Code, Codex and GitHub Copilot CLI get it by themselves after the setup. In Cursor, the agent can run the command. <a href="{{doc when-tests-fail}}">How it works</a></p></div>
+    <figure class="note" id="note">
+      <div class="term">
+        <p class="cmdline"><span aria-hidden="true">$ </span>codelapse check npm test</p>
+        <p class="ln bad"><b>2 failed</b>, 3 passed</p>
+        <p class="ln">[CodeLapse] These tests passed at 06:33 and fail now.<br>Since then, 1 file changed in this project by 3 agent sessions.</p>
+        <div class="who3 it" style="--c:var(--pink)">{{face 2}}<div><p>The user asked: “Tidy up the subtotal loop.”</p><pre><del>-  … item.price * item.<b>qty</b></del>
+<ins>+  … i.price * i.<b class="hit">quantity</b></ins></pre></div></div>
+        <div class="who3" style="--c:var(--blue)">{{face 0}}<div><p>The user asked: “Add discount codes.”</p><pre><ins>+const COUPONS = { SAVE10: 0.1, HALF: 0.5 };</ins></pre></div></div>
+        <div class="who3" style="--c:var(--yellow)">{{face 1}}<div><p>The user asked: “Add 7% sales tax.”</p><pre><ins>+  return Math.round(amount * 0.07);</ins></pre></div></div>
+      </div>
+      <p class="fixed"><i class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.4 3.4L13 4.6"/></svg></i>One word repaired. All three requests still hold.</p>
+      <figcaption class="fine">From a recorded run with the project above, shortened. The real note has no faces. A live Claude model repaired this bug in 5 of 5 runs and kept all three requests.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band ink" id="race" aria-labelledby="race-h">
+  <div class="wide">
+    <div class="head"><h2 id="race-h">Git worktrees, ready when you press Enter.</h2>
+      <p>Need a branch for each agent? CodeLapse makes ordinary Git worktrees and keeps the next one ready. The bars run at a fifth of real speed.</p></div>
+    <div class="lanes" id="lanes">
+      <div class="lane" data-ms="432"><span class="name"><code>git worktree add</code></span><span class="track"><i></i></span><b>432 ms</b></div>
+      <div class="lane ours" data-ms="27"><span class="name"><code>codelapse worktree add</code>, and <code>node_modules</code> too</span><span class="track"><i></i></span><b>27 ms</b></div>
+      <div class="lane ours" data-ms="16"><span class="name">The same, without packages</span><span class="track"><i></i></span><b>16 ms</b></div>
+    </div>
+    <div class="row"><button type="button" class="btn hollow" id="again">Race again</button>
+      <p class="fine">10,000 files on Linux, with one worktree kept ready, and 10,000 more in <code>node_modules</code> for the green bar with packages. Git’s worktree has no packages. Medians of 5 rounds. Windows and macOS are not measured yet. <a href="{{doc worktrees#how-fast}}">How it was measured</a></p></div>
+  </div>
+</section>
+
+<section class="band paper" id="what-if" aria-labelledby="wi-h">
+  <div class="wide">
+    <div class="head"><h2 id="wi-h">What if…</h2><p>The things that often go wrong when several agents work at once.</p></div>
+    <div class="whatif">
+      <div class="tabs" role="tablist" aria-labelledby="wi-h" aria-orientation="vertical">
+        <button role="tab" id="wi-reset" aria-controls="p-reset" aria-selected="true">an agent runs <code>git reset --hard</code>?</button>
+        <button role="tab" id="wi-env" aria-controls="p-env" aria-selected="false" tabindex="-1">I delete a copy with my <code>.env</code> in it?</button>
+        <button role="tab" id="wi-rename" aria-controls="p-rename" aria-selected="false" tabindex="-1">one agent renames a file and another edits it?</button>
+        <button role="tab" id="wi-command" aria-controls="p-command" aria-selected="false" tabindex="-1">an agent changes files with a command?</button>
+        <button role="tab" id="wi-deleted" aria-controls="p-deleted" aria-selected="false" tabindex="-1">I need code that was deleted last week?</button>
+        <button role="tab" id="wi-stopped" aria-controls="p-stopped" aria-selected="false" tabindex="-1">it gets stopped halfway?</button>
+      </div>
+      <div class="answer"><canvas id="wi" aria-hidden="true"></canvas>
+        <div role="tabpanel" id="p-reset" aria-labelledby="wi-reset" tabindex="0"><p>CodeLapse stops that command once if it would take back what other agents have changed and not committed. It says whose work that is, and how the agent can take back only its own.</p></div>
+        <div role="tabpanel" id="p-env" aria-labelledby="wi-env" tabindex="0" hidden><p>It is kept for 30 days, with files that Git ignores, and <code>codelapse copy restore</code> brings the whole copy back. <code>git worktree remove</code> deletes an ignored file without a word.</p></div>
+        <div role="tabpanel" id="p-rename" aria-labelledby="wi-rename" tabindex="0" hidden><p>The merge follows the rename. The edit lands in the renamed file, as long as half of its lines are still the same.</p></div>
+        <div role="tabpanel" id="p-command" aria-labelledby="wi-command" tabindex="0" hidden><p>Commands are steps too. If a formatter or a script rewrites your files, that is one step, and you can undo it like any edit.</p></div>
+        <div role="tabpanel" id="p-deleted" aria-labelledby="wi-deleted" tabindex="0" hidden><p>Search looks through every snapshot, and marks code that isn’t in the newest one. It runs on your computer, without a key.</p></div>
+        <div role="tabpanel" id="p-stopped" aria-labelledby="wi-stopped" tabindex="0" hidden><p>The next command puts it right. A restore that was stopped is undone, and a worktree that was being removed carries on from where it was.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band blue" id="vscode" aria-labelledby="vs-h">
+  <div class="wide">
+    <div class="head"><h2 id="vs-h">Rather click? It’s in VS&nbsp;Code.</h2>
+      <p>The same snapshots in a panel: save one in a sentence, see what changed since, restore a file or the whole project.</p></div>
+    <figure class="shot"><img src="{{asset panel.webp}}" width="1800" height="772" loading="lazy" alt="The CodeLapse panel in VS Code. A box to save a snapshot, two changed files, and today’s snapshots on a line of time. Beside it are the changes of one snapshot."></figure>
+    <dl class="keys">
+      <div><dt><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>S</kbd></dt><dd>Take a snapshot</dd></div>
+      <div><dt><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>V</kbd></dt><dd>Pick one to restore</dd></div>
+      <div><dt><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>B</kbd></dt><dd>Go back one</dd></div>
+      <div><dt><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>N</kbd></dt><dd>Go forward one</dd></div>
+    </dl>
+    <p class="fine">On a Mac, press <kbd>Cmd</kbd> for <kbd>Ctrl</kbd>.</p>
+  </div>
+</section>
+
+<section class="band paper" id="agents" aria-labelledby="ag-h">
+  <div class="wide two">
+    <div><h2 id="ag-h">Works with the agents you run.</h2>
+      <div class="scroll"><table>
+        <caption class="vh">What works with which agent</caption>
+        <thead><tr><th scope="col">Agent</th><th scope="col">Saves every step</th><th scope="col">Keeps your request</th><th scope="col">Hears of clashes and failed tests</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Claude Code</th><td>{{yes}}</td><td>{{yes}} and its answer</td><td>{{yes}}</td></tr>
+          <tr><th scope="row">Codex</th><td>{{yes}}</td><td>{{yes}} and its answer</td><td>{{yes}}</td></tr>
+          <tr><th scope="row">Copilot CLI</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+          <tr><th scope="row">Cursor</th><td>{{yes}}</td><td>{{yes}}</td><td>{{no}} but others hear of its work</td></tr>
+        </tbody></table></div>
+      <p class="fine">Tested on Linux, not yet on Windows and macOS or inside Cursor itself. What agents hear was tested in Claude Code and Codex, with a stand-in for the AI model, and not yet in Copilot CLI.</p>
+    </div>
+    <div><h2>Good to know first.</h2>
+      <ul class="plain" role="list">
+        <li><b>It stays on your computer.</b> Snapshots live in <code>.snapshots</code> in your project. No account, and nothing is sent unless you turn that on.</li>
+        <li><b>Ignored files aren’t in snapshots.</b> Undoing a step can’t bring those back.</li>
+        <li><b>Databases are still shared.</b> A copy or worktree separates files, not what your servers store elsewhere.</li>
+        <li><b>It isn’t a backup.</b> Snapshots are on the same disk as your code, so keep pushing to Git.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band green" id="install" aria-labelledby="in-h">
+  <div class="wide">
+    <div class="head"><h2 id="in-h">Set it up before your next agent.</h2>
+      <p>Install it once, and run the setup in each project. Then start your agents as always.</p></div>
+    <div class="ways">
+      <div class="way"><h3>In a terminal</h3>
+        {{cmd npm install -g codelapse-cli}}
+        {{cmd codelapse agent setup claude}}
+        <p>To see what you had asked for behind each line, too:</p>
+        {{cmd codelapse config set saveAgentRequests true}}
+        <p class="fine">Needs Node.js 18.15 or later. VS Code is optional.</p></div>
+      <div class="way"><h3>In VS Code</h3>
+        {{cmd code --install-extension YukioTheSage.vscode-snapshots}}
+        <p>Or search for <b>CodeLapse</b> in the Extensions view, then press <span class="combo"><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>S</kbd></span>.</p>
+        <p class="fine">Needs VS Code 1.85 or later. <a href="https://marketplace.visualstudio.com/items?itemName=YukioTheSage.vscode-snapshots">Open the Marketplace page</a></p></div>
+    </div>
+    <p class="row"><a class="btn dark" href="{{doc getting-started}}">Read the docs</a> <a class="btn hollow" href="https://github.com/YukioTheSage/code-snapshots">See the code on GitHub</a></p>
+  </div>
+</section>
+
+<section class="band paper last" aria-labelledby="end-h">
+  <div class="wide">
+    <canvas id="end" role="img" aria-label="The green ball lands as the dot of the CodeLapse logo, and the three agents cheer."></canvas>
+    <h2 id="end-h" class="big">Run more agents. Undo what breaks.</h2>
+  </div>
+</section>

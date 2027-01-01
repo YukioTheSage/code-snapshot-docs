@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "node build.mjs --deploy",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/docs", "destination": "/docs/getting-started", "permanent": false },
+    { "source": "/:page(getting-started|user-guide|cli|ai-agents|semantic-search|git-companion|settings|roadmap|faqs|troubleshooting|developer-guide)", "destination": "/docs/:page" }
+  ]
+}
