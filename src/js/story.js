@@ -78,7 +78,7 @@ function solved(T) {
     if (i === 2 && b < 50) frame(x, y);
   }
   const top = RY - BS / 2 - 42;
-  if (b < 47.2) gball([[44.6, -40, -900], [46.3, X(2), top - 6, 0], [47.2, X(2), top - 6, 40]], b, 84);
+  if (b < 47.2) gball([[44.6, -1900, -420], [46.3, X(2), top - 6, 0], [47.2, X(2), top - 6, 40]], b, 84);
   else if (b < 51.55) { // the clamp
     const y = RY - 81 + tug, op = kf(b, [[47.2, 0], [47.6, 1.25, E.out], [47.85, 1], [50.65, 1], [50.95, 1.5, E.out], [51.25, 0]]), yy = b > 50.55 ? mix(RY - 246, -120, pr(b, 50.55, 51.25)) : y;
     const w = mix(84, 218, cl(op)), h = mix(84, 56, cl(op)), leg = 158 * cl(op), off = 88 + (op > 1 ? 26 * (op - 1) : 0);
@@ -251,7 +251,7 @@ function drawWorld(T, W, H, svh = H) {
   const [cx, cy, z0] = fit(W, svh), [x, y, z] = camera(T), s = z0 * z; FILM.view = [cx - x * s, cy - y * s, s];
   g.save(); g.translate(cx, cy); g.scale(s, s); g.translate(-x, -y);
   const top = y - cy / s, bot = y + (H - cy) / s, on = (i, f, a = 700, z = 760) => { if (YS[i] + z > top - 400 && YS[i] - a < bot + 400) { g.save(); g.translate(0, YS[i]); f(T); g.restore(); } };
-  if (T < 15.5) on(0, crash); if (T > 12 && T < 22.5) on(1, riddle, 1700); if (T > 20 && T < 38.6) on(2, reveal, 1500); if (T > 35.9 && T < 48.6) on(3, solved, 1200); if (T > 46.4 && T < 62) on(4, hear, 1700); if (T > 59.9) on(5, copies, 1700);
+  if (T < 15.5) on(0, crash); if (T > 12 && T < 22.5) on(1, riddle, 1700); if (T > 20 && T < 38.6) on(2, reveal, 1500); if (T > 35.9 && T < 48.6) on(3, solved, 1200); if (T > 46.4 && T < 62) on(4, hear, 1700); if (T > 60) on(5, copies, 1700);
   actors(T);
   if (T > REVEAL && T < 38.6) on(2, verdict); if (T > 46.4 && T < 62) on(4, hearFront, 1700); if (T > 69) on(5, copiesFront);
   g.restore();

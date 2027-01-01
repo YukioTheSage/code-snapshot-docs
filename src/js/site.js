@@ -172,7 +172,7 @@ $$('.docsearch').forEach(q => {
   q.addEventListener('input', () => {
     const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean); menu.hidden = words.length > 0; hits.hidden = !words.length; if (!words.length) return;
     const found = (window.DOCS_INDEX || []).map(d => { const h = (d.t + ' ' + d.h).toLowerCase(), x = d.x.toLowerCase(); let s = 0; for (const w of words) { if (h.includes(w)) s += 6; else if (x.includes(w)) s += 1; else return null; } return { d, s }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 12);
-    hits.replaceChildren(...(found.length ? found.map(({ d }) => { const a = el('a', { href: d.u, textContent: d.h || d.t }); a.append(el('small', { textContent: d.h ? d.t : d.x.slice(0, 60) })); return a; }) : [el('p', { textContent: 'Nothing found. Try another word.' })]));
+    hits.replaceChildren(...(found.length ? found.map(({ d }) => { const a = el('a', { href: d.u, textContent: d.h || d.t }); a.append(el('small', { textContent: d.h ? d.t : d.x.length > 60 ? d.x.slice(0, 60).replace(/\W+\w*$/, '…') : d.x })); return a; }) : [el('p', { textContent: 'Nothing found. Try another word.' })]));
   });
   q.closest('form')?.addEventListener('submit', e => { e.preventDefault(); $('a', hits)?.click(); });
 });

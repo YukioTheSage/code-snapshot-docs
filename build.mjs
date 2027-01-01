@@ -64,7 +64,7 @@ function render(mode) {
     const table = r.table; r.table = function (t) { return `<div class="scroll">${table.call(this, t)}</div>`; };
     const wrap = (k) => { const f = r[k]; r[k] = function (t) { const h = f.call(this, t); sect.x += ' ' + plain(h); return h; }; }; ['paragraph', 'listitem', 'tablecell', 'code'].forEach(wrap);
     const html = marked.parse(p.body, { renderer: r });
-    sects.forEach(s => (s.h || s.x) && index.push({ t: p.title, h: s.h, u: url(p.slug + (s.a ? '#' + s.a : ''), 'docs'), x: s.x.replace(/\s+/g, ' ').trim().slice(0, 700) }));
+    sects.forEach(s => (s.h || s.x) && index.push({ t: p.title, h: s.h, u: url(p.slug + (s.a ? '#' + s.a : ''), 'docs'), x: s.x.replace(/\s+/g, ' ').trim().slice(0, 3000) }));
     const i = PAGES.indexOf(p), pv = PAGES[i - 1], nx = PAGES[i + 1];
     return `<article class="doc" id="docs-${p.slug}" data-title="${esc(p.title)}"${one ? ' hidden' : ''}><h1>${esc(p.title)}</h1><p class="sub">${esc(p.description)}</p>${html}<nav class="pager" aria-label="More pages">${pv ? `<a href="${url(pv.slug, 'docs')}"><small>Before</small>${pv.menu}</a>` : ''}${nx ? `<a class="nx" href="${url(nx.slug, 'docs')}"><small>Next</small>${nx.menu}</a>` : ''}</nav></article>`;
   };

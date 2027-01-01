@@ -10,7 +10,7 @@ A worktree is a second folder of the same repository, on a branch of its own. Co
 ```sh
 codelapse worktree prepare                          # once: keep one ready
 codelapse worktree add ../app-login feature/login   # takes the one that is ready
-codelapse worktree list --details                   # size, ignored files, what is merged
+codelapse worktree list --details                   # sizes, what is merged
 codelapse worktree remove ../app-login
 ```
 
